@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Proyecto final de Ciberseguridad - TLB</title>
+<style>
+  @page { size: A4 portrait; margin: 18mm 15mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1b2631; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 4mm; }
+  h2 { font-size: 13.5pt; margin: 8mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 1.6pt solid #2c5f8a; color: #1a3c5a; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm; color: #1a3c5a; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 3mm 0 1.5mm; color: #34495e; }
+  p { margin: 0 0 2.5mm; text-align: justify; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; }
+  tr { page-break-inside: avoid; }
+  th { background: #e8eef4; border: .6pt solid #8ba3b8; padding: 1.4mm; text-align: left; }
+  td { border: .6pt solid #b9c7d3; padding: 1.4mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f9fb; }
+  code, .mono { font-family: Consolas, monospace; font-size: 8.8pt; }
+  pre { font-family: Consolas, monospace; font-size: 8.2pt; line-height: 1.35; background: #f4f6f8; border: .6pt solid #c5cfd8; border-radius: 1.5mm; padding: 2mm 2.5mm; margin: 2mm 0 3.5mm; white-space: pre-wrap; page-break-inside: avoid; }
+  .cover { page-break-after: always; padding-top: 24mm; }
+  .cover h1 { font-size: 25pt; border-left: 5pt solid #2c5f8a; padding-left: 5mm; }
+  .cover .sub { font-size: 13pt; color: #34495e; padding-left: 6mm; margin-bottom: 20mm; }
+  .cover .inst { font-size: 11pt; color: #5d6d7e; margin-bottom: 24mm; }
+  .page { page-break-before: always; }
+  .fig { margin: 2mm 0 4mm; page-break-inside: avoid; text-align:center; }
+  .fig img { max-width: 100%; border: .6pt solid #c5cfd8; }
+  .figcap { font-size: 8.8pt; color: #5d6d7e; margin-top: 1mm; }
+  .crit { background:#c0392b; color:#fff; font-weight:700; text-align:center; }
+  .alto { background:#e07b39; color:#fff; font-weight:700; text-align:center; }
+  .ok { color:#1e7a46; font-weight:700; } .no { color:#c0392b; font-weight:700; }
+  .note { border-left: 3pt solid #2c5f8a; background:#f2f7fb; padding: 2mm 3mm; margin: 2.5mm 0; font-size: 9.5pt; }
+  .warn { border-left: 3pt solid #c0392b; background:#fdf3f2; padding: 2mm 3mm; margin: 2.5mm 0; font-size: 9.5pt; }
+</style></head><body>
+
+<div class="cover">
+  <div class="inst">Universidad Tecmilenio · Seguridad de la información y ciberseguridad<br>Proyecto final: seguridad de aplicaciones, implementación de controles y respuesta a incidentes</div>
+  <h1>Seguridad de aplicaciones web y fortalecimiento de la red</h1>
+  <div class="sub">Caso: TransLogística del Bajío, S.A. de C.V. (organización ficticia)<br>Portal de Rastreo (Flask) · Firewall pfSense</div>
+  <table style="width:115mm">
+    <tr><th style="width:42mm">Alumno</th><td>[Escribe tu nombre completo]</td></tr>
+    <tr><th>Matrícula</th><td>[Tu matrícula]</td></tr>
+    <tr><th>Profesor</th><td>[Nombre del profesor]</td></tr>
+    <tr><th>Fecha</th><td>30 de noviembre de 2026</td></tr>
+    <tr><th>Repositorio</th><td>github.com/FrikiNews/proyecto-final-ciberseguridad-tlb</td></tr>
+  </table>
+  <div class="warn" style="margin-top:18mm"><strong>Aviso.</strong> Todos los datos son ficticios. Las pruebas de seguridad se realizaron exclusivamente sobre la aplicación de laboratorio y las máquinas virtuales autorizadas, en una red aislada. No se publican credenciales ni datos reales.</div>
+</div>
+
+<h2>1. Contexto de la organización</h2>
+<p><strong>TransLogística del Bajío, S.A. de C.V.</strong> (ficticia) es una empresa de autotransporte federal de carga y distribución de última milla (CEDIS en Querétaro; ~240 empleados; 62 unidades). Servicios y datos críticos: sistema de gestión de transporte (TMS), <strong>portal web de rastreo</strong>, facturación electrónica (CFDI/Carta Porte), expedientes de operadores (datos personales), tarifario y manifiestos con valor de la carga.</p>
+<p>En el <strong>avance</strong> se analizaron riesgos (ransomware, movimiento lateral, portal expuesto), se implementaron controles de acceso, cifrado y respaldo verificado, y quedaron como propuesta la segmentación/firewall y el monitoreo. El <strong>proyecto final</strong> agrega lo que la protección de infraestructura no cubría: la <strong>seguridad de la aplicación web</strong> (Parte A) e <strong>implementa y prueba</strong> la segmentación con firewall (Parte B).</p>
+
+<h2>2. Parte A — Evaluación y protección de la aplicación web</h2>
+<h3>2.1 Entorno (Actividad 1)</h3>
+<p>Aplicación de laboratorio propia en <strong>Python + Flask</strong> (Portal de Rastreo TLB) con base de datos SQLite y datos ficticios. Se despliega en dos variantes: <code>app_vulnerable.py</code> (puerto 5000) con tres vulnerabilidades intencionales y <code>app_seguro.py</code> (puerto 5001) ya corregida. El análisis se realizó con <strong>OWASP ZAP</strong> (escaneo activo en contenedor Docker) y pruebas manuales con navegador y <code>curl</code>. Endpoints: <code>/login</code>, <code>/panel</code>, <code>/buscar</code>, <code>/embarque/&lt;id&gt;</code>.</p>
+
+<h3>2.2 Vulnerabilidades identificadas (Actividad 2)</h3>
+<table>
+  <tr><th style="width:12mm">#</th><th>Vulnerabilidad / endpoint</th><th>Descripción</th><th style="width:16mm">Riesgo</th></tr>
+  <tr><td>1</td><td><strong>SQL Injection</strong> · <code>POST /login</code></td><td>La consulta se construye concatenando la entrada (<code>"... WHERE usuario='%s' AND password='%s'"</code>). Una comilla altera la lógica de la consulta.</td><td class="crit">Crítico</td></tr>
+  <tr><td>2</td><td><strong>XSS reflejado</strong> · <code>GET /buscar?q=</code></td><td>El parámetro <code>q</code> se refleja en el HTML sin escapar; el navegador ejecuta el script recibido.</td><td class="alto">Alto</td></tr>
+  <tr><td>3</td><td><strong>IDOR / BOLA</strong> · <code>GET /embarque/&lt;id&gt;</code></td><td>Entrega el recurso por <code>id</code> sin verificar que pertenezca al usuario autenticado.</td><td class="alto">Alto</td></tr>
+</table>
+
+<h4>Procedimiento y resultado observado</h4>
+<p><strong>SQLi:</strong> en el login, usuario <code>' OR '1'='1' --</code> y cualquier contraseña. La consulta queda <code>... WHERE usuario='' OR '1'='1' --' AND password='x'</code> e inicia sesión como <strong>admin</strong> sin contraseña válida. <em>Impacto:</em> bypass de autenticación, acceso total a la base de datos.</p>
+<div class="fig"><img src="evidencias-parteA/04_sqli_navegador_bypass_admin.jpg"><div class="figcap">Fig. 1 — SQL Injection: sesión iniciada como admin con el payload (muestra el embarque confidencial de admin).</div></div>
+<p><strong>XSS:</strong> con sesión iniciada, <code>/buscar?q=&lt;script&gt;...&lt;/script&gt;</code> ejecuta JavaScript. <em>Impacto:</em> robo de sesión/cookies, acciones en nombre del usuario.</p>
+<div class="fig"><img src="evidencias-parteA/05_xss_ejecutado_vulnerable.jpg" style="max-width:70%"><div class="figcap">Fig. 2 — XSS: el script inyectado se ejecuta (pinta la página y añade un encabezado).</div></div>
+<p><strong>IDOR:</strong> el usuario <code>a.mendoza</code> (embarques 101-102) solicita <code>/embarque/103</code> (de otro usuario) y obtiene los datos completos (HTTP 200). <em>Impacto:</em> acceso no autorizado a información comercial de otros clientes.</p>
+
+<h4>OWASP ZAP (app vulnerable)</h4>
+<p>El escaneo activo de OWASP ZAP sobre la app vulnerable reportó <strong>SQL Injection [Riesgo Alto, 2 instancias]</strong> en el formulario de login, además de faltas de cabeceras de seguridad (CSP, anti-clickjacking, X-Content-Type-Options, ausencia de tokens anti-CSRF). El XSS y el IDOR se validaron manualmente por estar tras autenticación (ZAP no inicia sesión). Reporte completo en <code>zap/zap_vulnerable.html</code>.</p>
+
+<h3>2.3 Correcciones implementadas (Actividad 3)</h3>
+<h4>1. SQL Injection → consulta parametrizada</h4>
+<pre># Antes (app_vulnerable.py)
+query = ("SELECT id, usuario, rol FROM usuarios "
+         "WHERE usuario = '%s' AND password = '%s'" % (usuario, password))
+fila = con.execute(query).fetchone()
+
+# Después (app_seguro.py)
+fila = con.execute(
+    "SELECT id, usuario, rol FROM usuarios WHERE usuario = ? AND password = ?",
+    (usuario, password)).fetchone()</pre>
+<p>Con placeholders <code>?</code>, el motor separa el <em>código</em> SQL de los <em>datos</em>; la entrada deja de interpretarse como parte de la consulta.</p>
+
+<h4>2. XSS → escapado de la salida</h4>
+<pre># Antes
+cuerpo = "...Buscaste: " + q + "..."
+# Después
+from markupsafe import escape
+cuerpo = "...Buscaste: " + str(escape(q)) + "..."</pre>
+<p><code>escape()</code> convierte <code>&lt; &gt; &amp; " '</code> en entidades HTML; el navegador muestra el texto en lugar de ejecutarlo.</p>
+
+<h4>3. IDOR → control de acceso por objeto</h4>
+<pre># Después (app_seguro.py)
+if f["propietario_id"] != session["uid"] and session["rol"] != "admin":
+    log.warning("ACCESO_DENEGADO_IDOR ... intento_embarque=%s propietario=%s", id, f["propietario_id"])
+    abort(403)</pre>
+<p>Se verifica que el recurso pertenezca al usuario (o que sea admin) antes de entregarlo; si no, responde <strong>403</strong> y lo registra.</p>
+
+<h3>2.4 Validación de las soluciones (Actividad 4)</h3>
+<table>
+  <tr><th>Vulnerabilidad</th><th>App vulnerable (5000)</th><th>App segura (5001)</th></tr>
+  <tr><td>SQL Injection</td><td class="no">Bypass de login como admin (HTTP 302 → /panel)</td><td class="ok">Acceso denegado (no inicia sesión)</td></tr>
+  <tr><td>XSS reflejado</td><td class="no">&lt;script&gt; ejecutado</td><td class="ok">&amp;lt;script&amp;gt; escapado (texto, no se ejecuta)</td></tr>
+  <tr><td>IDOR / BOLA</td><td class="no">Embarque 103 visible (HTTP 200)</td><td class="ok">HTTP 403 + evento ACCESO_DENEGADO_IDOR</td></tr>
+  <tr><td><strong>OWASP ZAP: SQL Injection</strong></td><td class="no">Detectado (Alto, 2 instancias)</td><td class="ok">PASS (no detectado)</td></tr>
+</table>
+<div class="fig"><img src="evidencias-parteA/06_xss_escapado_seguro.jpg" style="max-width:70%"><div class="figcap">Fig. 3 — App segura: el mismo payload XSS se muestra escapado como texto (no se ejecuta).</div></div>
+<p>La prueba reproducible <code>demos/pruebas.sh</code> ejecuta las tres vulnerabilidades contra ambas apps; su salida se incluye en <code>docs/evidencias-parteA/01_pruebas_vuln_vs_seguro.txt</code>.</p>
+
+<h3>2.5 Análisis de registros (Actividad 5)</h3>
+<p>Ambas apps registran cada acceso (IP, método, ruta, estado, usuario) y eventos de seguridad. Ejemplos capturados:</p>
+<pre># app_vulnerable.log — queda registrada la consulta inyectada
+LOGIN_QUERY SELECT id, usuario, rol FROM usuarios WHERE usuario = '' OR '1'='1' --' AND password = 'x'
+ACCESO ip=127.0.0.1 ruta=/embarque/103 estado=200 usuario=a.mendoza
+
+# app_seguro.log — se detectan y bloquean los intentos
+WARNING LOGIN_FALLIDO ip=127.0.0.1 usuario=' OR '1'='1' --
+WARNING ACCESO_DENEGADO_IDOR ip=127.0.0.1 usuario=a.mendoza intento_embarque=103 propietario=3</pre>
+<p>Estos registros permiten <strong>detectar</strong> patrones de inyección (comillas, <code>OR '1'='1'</code>), intentos de acceso no autorizado y fuerza bruta, y <strong>analizar</strong> un incidente reconstruyendo qué usuario/IP hizo qué. Son la base de las alertas de un SIEM.</p>
+
+<h2 class="page">3. Parte B — Fortalecimiento con firewall pfSense (Opción A)</h2>
+<h3>3.1 Recuperación del contexto (Actividad 6)</h3>
+<p>La red del avance era plana (riesgo R-03 movimiento lateral) y el portal estaba expuesto (R-06). La mejora implementa la <strong>segmentación con firewall</strong> que antes era solo propuesta.</p>
+<h3>3.2 Implementación (Actividad 7)</h3>
+<p>Firewall <strong>pfSense 2.9.1</strong> con cuatro zonas: WAN (Internet), LAN de gestión (192.168.56.0/24), <strong>DMZ</strong> (10.10.10.0/24, portal DVWA), INTERNA (10.10.20.0/24) e IOT (10.10.30.0/24). Reglas con <strong>denegación por omisión</strong>:</p>
+<ul>
+  <li><strong>LAN:</strong> permitir web (80/443) a la DMZ; SSH solo desde el equipo admin; ICMP de diagnóstico; <strong>bloquear</strong> LAN→INTERNA, LAN→IOT y el resto hacia la DMZ.</li>
+  <li><strong>DMZ (aislamiento de salida):</strong> permitir solo DNS hacia pfSense; <strong>bloquear</strong> DMZ→INTERNA, DMZ→IOT y DMZ→gestión (una web comprometida no puede pivotar).</li>
+</ul>
+<div class="fig"><img src="evidencias-parteB/01_reglas_LAN.jpg"><div class="figcap">Fig. 4 — Reglas de firewall de la interfaz LAN.</div></div>
+<div class="fig"><img src="evidencias-parteB/02_reglas_DMZ.jpg"><div class="figcap">Fig. 5 — Reglas de aislamiento de la DMZ.</div></div>
+
+<h3>3.3 Pruebas y resultados (Actividad 8)</h3>
+<p>Desde el host en la LAN (con ruta real a 10.10.0.0/16 vía pfSense, por lo que los bloqueos son del firewall y no falta de ruta):</p>
+<table>
+  <tr><th>Prueba</th><th>Resultado</th></tr>
+  <tr><td>DVWA:80 y :22 (servicios publicados)</td><td class="ok">ABIERTO (permitido)</td></tr>
+  <tr><td>DVWA:3306, :8080, :23, :445 (no publicados)</td><td class="no">BLOQUEADO</td></tr>
+  <tr><td>Ping a INTERNA (10.10.20.1)</td><td class="no">BLOQUEADO</td></tr>
+  <tr><td>Ping a IOT (10.10.30.1)</td><td class="no">BLOQUEADO</td></tr>
+</table>
+<p>Los intentos no autorizados quedaron <strong>registrados</strong> en pfSense (que además ejecuta <strong>Snort/IPS</strong> como capa de detección).</p>
+<div class="fig"><img src="evidencias-parteB/03_log_firewall_bloqueos.jpg"><div class="figcap">Fig. 6 — Log del firewall: bloqueos de los accesos no autorizados del host hacia la DMZ.</div></div>
+<p><strong>Resultado:</strong> la superficie del portal se reduce a sus puertos de servicio y los segmentos internos quedan inaccesibles. Es una mejora <strong>verificable</strong> frente al diseño en papel del avance. <strong>Limitaciones:</strong> cambiar la contraseña por defecto de pfSense, corregir el reloj (NTP) de los registros, afinar reglas en WAN y centralizar logs en un SIEM.</p>
+
+<h2>4. Respuesta a incidentes (Actividad 9)</h2>
+<p>Procedimiento breve para un compromiso de la aplicación web / ransomware. (✔ probado en laboratorio, ○ recomendación).</p>
+<table>
+  <tr><th style="width:26mm">Etapa</th><th>Acciones</th></tr>
+  <tr><td><strong>Detección</strong></td><td>✔ Registros de la app (LOGIN_FALLIDO, ACCESO_DENEGADO_IDOR) y del firewall; ✔ escaneo con OWASP ZAP. ○ Alertas automáticas (SIEM) por patrones de inyección o volumen de fallos.</td></tr>
+  <tr><td><strong>Análisis</strong></td><td>✔ Revisión de logs para reconstruir el vector (usuario, IP, payload); ✔ reproducción controlada. ○ Clasificación de severidad y afectación de datos personales (LFPDPPP).</td></tr>
+  <tr><td><strong>Contención</strong></td><td>✔ Despliegue de la versión corregida; ✔ segmentación/firewall que aísla el portal. ○ Bloqueo automático de IP (fail2ban), rotación de credenciales y del secret de sesión.</td></tr>
+  <tr><td><strong>Recuperación</strong></td><td>✔ Restauración desde respaldo verificado (restic + SHA-256 del avance); ✔ puesta en producción de la versión segura. ○ Recuperación completa desde copia inmutable.</td></tr>
+  <tr><td><strong>Verificación</strong></td><td>✔ Repetir pruebas y ZAP (SQLi bloqueado, XSS escapado, IDOR→403); ✔ comprobar el registro de eventos. ○ Actualizar el plan y capacitar al equipo.</td></tr>
+</table>
+
+<h2>5. Conclusiones</h2>
+<ul>
+  <li>Se identificaron, explotaron y <strong>corrigieron</strong> las tres vulnerabilidades obligatorias (SQLi, XSS, IDOR) con controles reales —consultas parametrizadas, escapado de salida y autorización por objeto— y se <strong>validó</strong> la corrección con pruebas manuales y OWASP ZAP (antes/después).</li>
+  <li>Una aplicación vulnerable compromete la información aunque la infraestructura esté protegida: la Parte A cierra ese vector que el avance no cubría.</li>
+  <li>La Parte B convierte la segmentación de red (propuesta en el avance) en un control <strong>implementado y verificado</strong> con pfSense, reduciendo la superficie de ataque y conteniendo el movimiento lateral.</li>
+  <li>Los <strong>registros</strong> de la aplicación y del firewall sostienen la detección y el análisis de incidentes, y se integran en el procedimiento de respuesta.</li>
+  <li>Quedan como mejoras pendientes: hash de contraseñas y cabeceras de seguridad en la app, MFA, SIEM centralizado y endurecimiento de pfSense (contraseña, NTP, WAN).</li>
+</ul>
+
+<h2>6. Referencias y anexos</h2>
+<p><strong>Repositorio (Entregable 2):</strong> github.com/FrikiNews/proyecto-final-ciberseguridad-tlb — código, pruebas, reportes de ZAP y evidencias.</p>
+<p><strong>Anexos:</strong> <code>demos/README-pruebas.md</code> (procedimientos), <code>docs/evidencias-parteA/</code> y <code>docs/evidencias-parteB/</code> (capturas y salidas), <code>zap/</code> (reportes OWASP ZAP vulnerable y seguro).</p>
+<p class="figcap">OWASP Top 10 (A03 Injection, A01 Broken Access Control, A07 XSS). OWASP ZAP. Documentación de Flask, MarkupSafe y pfSense.</p>
+
+</body></html>

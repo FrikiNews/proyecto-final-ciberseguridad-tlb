@@ -1,0 +1,17 @@
+2026-11-30 12:06:46,919 INFO ACCESO ip=127.0.0.1 metodo=GET ruta=/? estado=200 usuario=-
+2026-11-30 12:06:51,984 WARNING LOGIN_FALLIDO ip=127.0.0.1 usuario=' OR '1'='1' --
+2026-11-30 12:06:51,984 INFO ACCESO ip=127.0.0.1 metodo=POST ruta=/login? estado=200 usuario=-
+2026-11-30 12:06:52,038 INFO ACCESO ip=127.0.0.1 metodo=GET ruta=/panel? estado=302 usuario=-
+2026-11-30 12:06:52,096 INFO ACCESO ip=127.0.0.1 metodo=POST ruta=/login? estado=302 usuario=admin
+2026-11-30 12:06:52,149 INFO ACCESO ip=127.0.0.1 metodo=GET ruta=/buscar?q=<script>alert(1)</script> estado=200 usuario=admin
+2026-11-30 12:06:52,206 INFO ACCESO ip=127.0.0.1 metodo=POST ruta=/login? estado=302 usuario=a.mendoza
+2026-11-30 12:06:52,263 WARNING ACCESO_DENEGADO_IDOR ip=127.0.0.1 usuario=a.mendoza intento_embarque=103 propietario=3
+2026-11-30 12:06:52,263 INFO ACCESO ip=127.0.0.1 metodo=GET ruta=/embarque/103? estado=403 usuario=a.mendoza
+2026-11-30 12:07:35,571 WARNING LOGIN_FALLIDO ip=127.0.0.1 usuario=' OR '1'='1' --
+2026-11-30 12:07:35,571 INFO ACCESO ip=127.0.0.1 metodo=POST ruta=/login? estado=200 usuario=-
+2026-11-30 12:07:35,625 INFO ACCESO ip=127.0.0.1 metodo=GET ruta=/panel? estado=302 usuario=-
+2026-11-30 12:07:35,703 INFO ACCESO ip=127.0.0.1 metodo=POST ruta=/login? estado=302 usuario=admin
+2026-11-30 12:07:35,757 INFO ACCESO ip=127.0.0.1 metodo=GET ruta=/buscar?q=<script>alert(1)</script> estado=200 usuario=admin
+2026-11-30 12:07:35,817 INFO ACCESO ip=127.0.0.1 metodo=POST ruta=/login? estado=302 usuario=a.mendoza
+2026-11-30 12:07:35,877 WARNING ACCESO_DENEGADO_IDOR ip=127.0.0.1 usuario=a.mendoza intento_embarque=103 propietario=3
+2026-11-30 12:07:35,877 INFO ACCESO ip=127.0.0.1 metodo=GET ruta=/embarque/103? estado=403 usuario=a.mendoza

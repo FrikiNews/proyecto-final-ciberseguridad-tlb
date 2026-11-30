@@ -1,0 +1,36 @@
+============================================================
+### APP VULNERABLE (puerto 5000)
+============================================================
+[vuln] SQL Injection en /login (bypass de autenticacion)
+Payload usuario: ' OR '1'='1' --
+  HTTP 302 -> http://127.0.0.1:5000/panel
+Bienvenido, admin
+
+[vuln] XSS reflejado en /buscar
+Payload q: <script>alert(1)</script>
+  Respuesta (fragmento):
+    </head><body><div class=box><h2>Resultados de busqueda</h2><p>Buscaste: <script>alert(1)</script></p><a href=/panel>volver</a></div></body></html>
+
+[vuln] IDOR/BOLA en /embarque/<id>
+  a.mendoza (uid 2) solicita /embarque/103 (propietario uid 3):
+    </head><body><div class=box><h2>Embarque 103</h2><table><tr><th>Cliente</th><td>Refacciones Guzman</td></tr><tr><th>Origen</th><td>Leon</td></tr><tr><th>Destino</th><td>Aguascalientes</td></tr><tr><th>Valor</th><td>$410000</td></tr><tr><th>Estado</th><td>En ruta</td></tr><tr><th>Propietario (uid)</th><td>3</td></tr></table><a href=/panel>volver</a></div></body></html>  HTTP 200
+
+============================================================
+### APP SEGURA (puerto 5001)
+============================================================
+[seg] SQL Injection en /login (bypass de autenticacion)
+Payload usuario: ' OR '1'='1' --
+  HTTP 200 -> 
+
+[seg] XSS reflejado en /buscar
+Payload q: <script>alert(1)</script>
+  Respuesta (fragmento):
+    </head><body><div class=box><h2>Resultados de busqueda</h2><p>Buscaste: &lt;script&gt;alert(1)&lt;/script&gt;</p><a href=/panel>volver</a></div></body></html>
+
+[seg] IDOR/BOLA en /embarque/<id>
+  a.mendoza (uid 2) solicita /embarque/103 (propietario uid 3):
+    </head><body><div class=box><h2>403 - No autorizado</h2><p>No tienes permiso para ver este recurso.</p><a href=/panel>volver</a></div></body></html>  HTTP 403
+
+============================================================
+Esperado -> VULN: login bypass OK, <script> reflejado sin escapar, embarque 103 visible.
+Esperado -> SEG:  login bypass FALLA, script escapado (&lt;script&gt;), embarque 103 -> HTTP 403.

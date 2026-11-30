@@ -1,0 +1,10 @@
+2026-11-30 12:06:51,619 INFO LOGIN_QUERY SELECT id, usuario, rol FROM usuarios WHERE usuario = '' OR '1'='1' --' AND password = 'x'
+2026-11-30 12:06:51,735 INFO LOGIN_QUERY SELECT id, usuario, rol FROM usuarios WHERE usuario = 'admin' AND password = 'Admin.2026'
+2026-11-30 12:06:51,848 INFO LOGIN_QUERY SELECT id, usuario, rol FROM usuarios WHERE usuario = 'a.mendoza' AND password = 'Trafico.2026'
+2026-11-30 12:06:51,908 INFO ACCESO ip=127.0.0.1 metodo=GET ruta=/embarque/103? estado=200 usuario=a.mendoza
+2026-11-30 12:06:51,908 INFO 127.0.0.1 - - [30/Nov/2026 12:06:51] "GET /embarque/103 HTTP/1.1" 200 -
+2026-11-30 12:07:35,192 INFO LOGIN_QUERY SELECT id, usuario, rol FROM usuarios WHERE usuario = '' OR '1'='1' --' AND password = 'x'
+2026-11-30 12:07:35,321 INFO LOGIN_QUERY SELECT id, usuario, rol FROM usuarios WHERE usuario = 'admin' AND password = 'Admin.2026'
+2026-11-30 12:07:35,454 INFO LOGIN_QUERY SELECT id, usuario, rol FROM usuarios WHERE usuario = 'a.mendoza' AND password = 'Trafico.2026'
+2026-11-30 12:07:35,513 INFO ACCESO ip=127.0.0.1 metodo=GET ruta=/embarque/103? estado=200 usuario=a.mendoza
+2026-11-30 12:07:35,513 INFO 127.0.0.1 - - [30/Nov/2026 12:07:35] "GET /embarque/103 HTTP/1.1" 200 -

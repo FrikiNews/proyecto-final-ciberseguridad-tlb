@@ -1,0 +1,14 @@
+=== PRUEBAS DE FIREWALL pfSense (host LAN 192.168.56.1 -> segmentos) ===
+Ruta del host: 10.10.0.0/16 via 192.168.56.2 (pfSense) -> los bloqueos son del firewall, no falta de ruta
+
+--- DMZ (DVWA 10.10.10.10): solo deben estar abiertos los puertos publicados ---
+DVWA:80 -> ABIERTO (permitido)
+DVWA:22 -> ABIERTO (permitido)
+DVWA:3306 -> BLOQUEADO
+DVWA:8080 -> BLOQUEADO
+DVWA:23 -> BLOQUEADO
+DVWA:445 -> BLOQUEADO
+
+--- Segmentos protegidos (deben estar bloqueados desde la LAN) ---
+INTERNA 10.10.20.1 ping -> BLOQUEADO
+IOT     10.10.30.1 ping -> BLOQUEADO
