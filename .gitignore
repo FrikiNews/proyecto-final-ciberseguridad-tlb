@@ -11,3 +11,6 @@ logs/*.log
 # No publicar secretos ni datos reales
 *.env
 secrets*
+
+# salidas de arranque
+logs/*.out
