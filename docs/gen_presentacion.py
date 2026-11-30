@@ -64,8 +64,15 @@ tb(s, Inches(0.7), Inches(2.6), Inches(12), Inches(1.6),
    "Seguridad de aplicaciones web y\nfortalecimiento de la red", 40, BLANCO, True)
 tb(s, Inches(0.7), Inches(4.5), Inches(12), Inches(0.6),
    "TransLogística del Bajío, S.A. de C.V. (caso ficticio)", 20, RGBColor(0xD6,0xE4,0xF0))
-tb(s, Inches(0.7), Inches(6.3), Inches(12), Inches(0.9),
-   "Presentación ejecutiva  ·  [Nombre del alumno]  ·  30 de noviembre de 2026", 14, RGBColor(0x9D,0xC2,0xE0))
+tb(s, Inches(0.7), Inches(5.55), Inches(12), Inches(0.4), "Presentación ejecutiva", 14, RGBColor(0x9D,0xC2,0xE0), True)
+_ib = s.shapes.add_textbox(Inches(0.7), Inches(6.0), Inches(12), Inches(1.3)).text_frame
+_ib.word_wrap = True
+for i,(nm,mat) in enumerate([("Roberto Naredo Medellín","AL07149679"),
+                             ("Santiago González Ponce","AL03088820"),
+                             ("Humberto Tijerina Alanis","AL03003396")]):
+    p = _ib.paragraphs[0] if i==0 else _ib.add_paragraph()
+    r = p.add_run(); r.text = nm + "    " + mat
+    r.font.size = Pt(13); r.font.color.rgb = RGBColor(0xD6,0xE4,0xF0); r.font.name = "Segoe UI"
 
 # ---------- 2. Contexto y problema ----------
 s = slide(); header(s, "El problema: la seguridad no termina en la infraestructura")
