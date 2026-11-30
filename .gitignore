@@ -1,0 +1,13 @@
+# Base de datos generada y entorno
+portal.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs (se incluye .gitkeep para conservar la carpeta)
+logs/*.log
+
+# No publicar secretos ni datos reales
+*.env
+secrets*
