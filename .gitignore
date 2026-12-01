@@ -14,3 +14,9 @@ secrets*
 
 # salidas de arranque
 logs/*.out
+
+# Entregables 1 y 3 (van por separado, no en el repo) y sus fuentes
+Informe-Proyecto-Final-TLB.pdf
+Presentacion-Ejecutiva-TLB.pptx
+docs/informe.html
+docs/gen_presentacion.py
